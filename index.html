@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda de Contactos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Encabezado principal de la aplicación -->
+  <header class="topbar">
+    <h1>Agenda de Contactos</h1>
+    <button id="themeToggle" class="btn btn-secondary" type="button" aria-label="Cambiar modo claro y oscuro">
+      Cambiar tema
+    </button>
+  </header>
+
+  <main class="container">
+    <!-- Formulario para registrar y modificar contactos -->
+    <section class="card">
+      <h2 id="formTitle">Registrar contacto</h2>
+      <form id="contactForm" autocomplete="off">
+        <input type="hidden" id="contactId" />
+
+        <div class="grid">
+          <!-- Campo 1: nombre -->
+          <label>
+            Nombre
+            <input id="nombre" type="text" required />
+          </label>
+
+          <!-- Campo 2: apellido -->
+          <label>
+            Apellido
+            <input id="apellido" type="text" required />
+          </label>
+
+          <!-- Campo 3: teléfono -->
+          <label>
+            Teléfono
+            <input
+              id="telefono"
+              type="tel"
+              required
+              inputmode="numeric"
+              pattern="^[0-9]{8}$"
+              minlength="8"
+              maxlength="8"
+              title="Ingresa exactamente 8 números."
+            />
+          </label>
+
+          <!-- Campo 4: correo -->
+          <label>
+            Correo
+            <input id="correo" type="email" required />
+          </label>
+
+          <!-- Campo 5: dirección -->
+          <label>
+            Dirección
+            <input id="direccion" type="text" required />
+          </label>
+
+          <!-- Campo 6: ciudad -->
+          <label>
+            Ciudad
+            <input id="ciudad" type="text" required />
+          </label>
+
+          <!-- Campo 7: país -->
+          <label>
+            País
+            <input id="pais" type="text" required />
+          </label>
+
+          <!-- Campo 8: fecha de nacimiento -->
+          <label>
+            Fecha de nacimiento
+            <input id="fechaNacimiento" type="date" min="1900-01-01" required />
+          </label>
+
+          <!-- Campo 9: empresa -->
+          <label>
+            Empresa
+            <input id="empresa" type="text" required />
+          </label>
+
+          <!-- Campo 10: notas -->
+          <label class="full-width">
+            Notas
+            <textarea id="notas" rows="3" required></textarea>
+          </label>
+
+        </div>
+
+        <div class="actions">
+          <button id="saveBtn" class="btn btn-primary" type="submit">Guardar contacto</button>
+          <button id="cancelEditBtn" class="btn btn-secondary" type="button" hidden>Cancelar edición</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Tabla donde se muestra el listado de contactos -->
+    <section class="card">
+      <h2>Listado de contactos</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre completo</th>
+              <th>Teléfono</th>
+              <th>Correo</th>
+              <th>Ciudad</th>
+              <th>Empresa</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="contactTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <template id="emptyStateTemplate">
+    <tr>
+      <td colspan="6" class="empty">No hay contactos registrados.</td>
+    </tr>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
